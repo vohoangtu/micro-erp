@@ -9,7 +9,7 @@ COPY packages/ ./packages/
 COPY apps/hr/ ./apps/hr/
 
 RUN pnpm install --frozen-lockfile || pnpm install
-RUN pnpm --filter @erp/hr build
+RUN pnpm --filter @erp/hr... build
 
 FROM node:26-alpine AS runner
 
