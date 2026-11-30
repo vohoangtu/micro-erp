@@ -121,7 +121,7 @@ export default function BookingAppPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#faf8f5] text-slate-800 flex flex-col antialiased w-full overflow-x-hidden">
+    <div className="h-screen w-full flex flex-col overflow-hidden bg-[#faf8f5] text-slate-800 antialiased">
       {/* Topbar chung */}
       <UniversalTopbar
         currentZoneName="Booking & Lịch Hẹn (Zone 3)"
@@ -138,7 +138,7 @@ export default function BookingAppPage() {
       )}
 
       {/* Main SaaS Layout: Left Sidebar + Right Content Area */}
-      <div className="flex flex-1 w-full relative">
+      <div className="flex flex-1 min-h-0 w-full overflow-hidden">
         <Sidebar
           appName="Booking & Lịch Hẹn"
           appCode="ZONE 3 • SCHEDULE"
@@ -152,7 +152,7 @@ export default function BookingAppPage() {
           onToggleCollapse={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
         />
 
-        <main className="flex-1 p-6 lg:p-8 min-w-0 w-full max-w-full space-y-6">
+        <main className="flex-1 min-w-0 h-full overflow-y-auto p-6 lg:p-8 space-y-6">
           {/* TAB 1: LỊCH HẸN HÔM NAY (TIMELINE) */}
           {activeTab === 'timeline' && (
             <div className="space-y-6">

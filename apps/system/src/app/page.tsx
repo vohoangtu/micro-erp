@@ -791,7 +791,7 @@ export default function SystemControlTowerPage() {
         />
 
         {/* Right Content Area: Giao diện SaaS nghiệp vụ chi tiết (Full-Width) */}
-        <main className="flex-1 min-w-0 h-full overflow-y-auto p-4 sm:p-6 lg:p-8 w-full">
+        <main className="flex-1 min-w-0 h-full overflow-y-auto p-4 sm:p-6 lg:p-8">
           <div className="w-full space-y-6 pb-12">
             {/* Breadcrumb & Section Header */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
