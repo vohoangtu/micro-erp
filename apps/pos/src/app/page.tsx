@@ -199,7 +199,7 @@ export default function PosAppPage() {
           onToggleCollapse={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
         />
 
-        <main className="flex-1 p-6 lg:p-8 min-w-0 max-w-7xl mx-auto w-full space-y-6">
+        <main className="flex-1 p-6 lg:p-8 min-w-0 w-full max-w-full space-y-6">
           {/* TAB 1: QUẦY THU NGÂN POS */}
           {activeTab === 'register' && (
             <div className="space-y-6">
