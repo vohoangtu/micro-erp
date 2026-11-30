@@ -1,7 +1,7 @@
 services:
   # --- Reverse Proxy with Auto SSL ---
   traefik:
-    image: traefik:v3.3
+    image: traefik:v3.6
     container_name: erp-traefik
     restart: unless-stopped
     ports:
@@ -51,6 +51,11 @@ services:
       - nats_data:/data
     networks:
       - erp-network
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8222/varz"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
 
   # --- Unified Microservice Gateway & Domain Services ---
   api-gateway:
@@ -74,7 +79,7 @@ services:
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.gateway.rule=Host(`${DOMAIN:-localhost}`) && PathPrefix(`/api`)"
-      - "traefik.http.routers.gateway.entrypoints=websecure"
+      - "traefik.http.routers.gateway.entrypoints=${TRAEFIK_ENTRYPOINT:-web}"
       - "traefik.http.services.gateway.loadbalancer.server.port=8000"
     networks:
       - erp-network
@@ -96,13 +101,13 @@ services:
       BI_ZONE_URL: http://erp-bi:3006
       AI_ZONE_URL: http://erp-ai:3007
       SYSTEM_ZONE_URL: http://erp-system:3008
-      NEXT_PUBLIC_API_URL: https://${DOMAIN:-localhost}/api
+      NEXT_PUBLIC_API_URL: ${PUBLIC_SCHEME:-http}://${DOMAIN:-localhost}/api
     depends_on:
       - api-gateway
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.shell.rule=Host(`${DOMAIN:-localhost}`)"
-      - "traefik.http.routers.shell.entrypoints=websecure"
+      - "traefik.http.routers.shell.entrypoints=${TRAEFIK_ENTRYPOINT:-web}"
       - "traefik.http.services.shell.loadbalancer.server.port=3000"
     networks:
       - erp-network
@@ -116,7 +121,7 @@ services:
     environment:
       NODE_ENV: production
       PORT: 3002
-      NEXT_PUBLIC_API_URL: https://${DOMAIN:-localhost}/api
+      NEXT_PUBLIC_API_URL: ${PUBLIC_SCHEME:-http}://${DOMAIN:-localhost}/api
     networks:
       - erp-network
 
@@ -129,7 +134,7 @@ services:
     environment:
       NODE_ENV: production
       PORT: 3003
-      NEXT_PUBLIC_API_URL: https://${DOMAIN:-localhost}/api
+      NEXT_PUBLIC_API_URL: ${PUBLIC_SCHEME:-http}://${DOMAIN:-localhost}/api
     networks:
       - erp-network
 
@@ -142,7 +147,7 @@ services:
     environment:
       NODE_ENV: production
       PORT: 3004
-      NEXT_PUBLIC_API_URL: https://${DOMAIN:-localhost}/api
+      NEXT_PUBLIC_API_URL: ${PUBLIC_SCHEME:-http}://${DOMAIN:-localhost}/api
     networks:
       - erp-network
 
@@ -155,7 +160,11 @@ services:
     environment:
       NODE_ENV: production
       PORT: 3005
-      NEXT_PUBLIC_API_URL: https://${DOMAIN:-localhost}/api
+      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres_secure_2026}@postgres:5432/${POSTGRES_DB:-erp_core}?sslmode=disable
+      NEXT_PUBLIC_API_URL: ${PUBLIC_SCHEME:-http}://${DOMAIN:-localhost}/api
+    depends_on:
+      postgres:
+        condition: service_healthy
     networks:
       - erp-network
 
@@ -168,7 +177,7 @@ services:
     environment:
       NODE_ENV: production
       PORT: 3006
-      NEXT_PUBLIC_API_URL: https://${DOMAIN:-localhost}/api
+      NEXT_PUBLIC_API_URL: ${PUBLIC_SCHEME:-http}://${DOMAIN:-localhost}/api
     networks:
       - erp-network
 
@@ -181,7 +190,7 @@ services:
     environment:
       NODE_ENV: production
       PORT: 3007
-      NEXT_PUBLIC_API_URL: https://${DOMAIN:-localhost}/api
+      NEXT_PUBLIC_API_URL: ${PUBLIC_SCHEME:-http}://${DOMAIN:-localhost}/api
     networks:
       - erp-network
 
@@ -194,7 +203,11 @@ services:
     environment:
       NODE_ENV: production
       PORT: 3008
-      NEXT_PUBLIC_API_URL: https://${DOMAIN:-localhost}/api
+      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres_secure_2026}@postgres:5432/${POSTGRES_DB:-erp_core}?sslmode=disable
+      NEXT_PUBLIC_API_URL: ${PUBLIC_SCHEME:-http}://${DOMAIN:-localhost}/api
+    depends_on:
+      postgres:
+        condition: service_healthy
     networks:
       - erp-network
 
@@ -207,11 +220,11 @@ services:
     environment:
       NODE_ENV: production
       PORT: 3001
-      NEXT_PUBLIC_API_URL: https://${DOMAIN:-localhost}/api
+      NEXT_PUBLIC_API_URL: ${PUBLIC_SCHEME:-http}://${DOMAIN:-localhost}/api
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.member.rule=Host(`m.${DOMAIN:-localhost}`)"
-      - "traefik.http.routers.member.entrypoints=websecure"
+      - "traefik.http.routers.member.entrypoints=${TRAEFIK_ENTRYPOINT:-web}"
       - "traefik.http.services.member.loadbalancer.server.port=3001"
     networks:
       - erp-network

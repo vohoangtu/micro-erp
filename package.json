@@ -15,9 +15,9 @@
     "infra:up": "docker compose -f deploy/docker-compose.infra.yml up -d",
     "infra:down": "docker compose -f deploy/docker-compose.infra.yml down",
     "infra:logs": "docker compose -f deploy/docker-compose.infra.yml logs -f",
-    "vps:up": "docker compose -f deploy/docker-compose.yml up -d --build",
-    "vps:down": "docker compose -f deploy/docker-compose.yml down",
-    "vps:logs": "docker compose -f deploy/docker-compose.yml logs -f",
+    "vps:up": "docker compose --env-file .env -f deploy/docker-compose.yml up -d --build",
+    "vps:down": "docker compose --env-file .env -f deploy/docker-compose.yml down",
+    "vps:logs": "docker compose --env-file .env -f deploy/docker-compose.yml logs -f",
     "db:generate": "pnpm --filter @erp/database db:generate",
     "db:migrate": "pnpm --filter @erp/database db:migrate",
     "db:seed": "pnpm --filter @erp/database db:seed"

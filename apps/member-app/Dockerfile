@@ -9,7 +9,7 @@ COPY packages/ ./packages/
 COPY apps/member-app/ ./apps/member-app/
 
 RUN pnpm install --frozen-lockfile || pnpm install
-RUN pnpm --filter @erp/member-app build
+RUN pnpm --filter @erp/member-app... build
 
 FROM node:26-alpine AS runner
 
