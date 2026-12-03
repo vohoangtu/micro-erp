@@ -110,7 +110,7 @@ export default function AiCopilotAppPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#faf8f5] text-slate-800 flex flex-col antialiased w-full overflow-x-hidden">
+    <div className="h-screen w-full flex flex-col overflow-hidden bg-[#faf8f5] text-slate-800 antialiased">
       {/* Topbar chung */}
       <UniversalTopbar
         currentZoneName="AI Copilot 2026 (Zone 6)"
@@ -127,7 +127,7 @@ export default function AiCopilotAppPage() {
       )}
 
       {/* Main SaaS Layout: Left Sidebar + Right Content Area */}
-      <div className="flex flex-1 w-full relative">
+      <div className="flex flex-1 min-h-0 w-full overflow-hidden">
         <Sidebar
           appName="AI Copilot 2026"
           appCode="ZONE 6 • COPILOT"
@@ -141,7 +141,7 @@ export default function AiCopilotAppPage() {
           onToggleCollapse={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
         />
 
-        <main className="flex-1 p-6 lg:p-8 min-w-0 max-w-7xl mx-auto w-full space-y-6">
+        <main className="flex-1 min-w-0 h-full overflow-y-auto p-6 lg:p-8 space-y-6">
           {/* TAB 1: HỘI THOẠI AI COPILOT */}
           {activeTab === 'chat' && (
             <div className="space-y-4">
