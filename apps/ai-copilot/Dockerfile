@@ -9,7 +9,7 @@ COPY packages/ ./packages/
 COPY apps/ai-copilot/ ./apps/ai-copilot/
 
 RUN pnpm install --frozen-lockfile || pnpm install
-RUN pnpm --filter @erp/ai-copilot build
+RUN pnpm --filter @erp/ai-copilot... build
 
 FROM node:26-alpine AS runner
 
